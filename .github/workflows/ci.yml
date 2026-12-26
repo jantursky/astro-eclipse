@@ -97,6 +97,9 @@ jobs:
               *) echo "Expected astro $EXPECTED" >&2; exit 1 ;;
             esac
           fi
+      # The library's types and tests resolve penumbra-core from its dist.
+      - name: Build penumbra-core
+        run: bun run --filter penumbra-core build
       - name: Typecheck the library
         run: bun run --filter astro-eclipse typecheck
       - name: Unit tests
