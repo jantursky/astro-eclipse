@@ -3,5 +3,8 @@
   "framework": "astro",
   "installCommand": "bun install --frozen-lockfile",
   "buildCommand": "bun run build && bun run --filter example build",
-  "outputDirectory": "apps/example/dist"
+  "outputDirectory": "apps/example/dist",
+  "git": {
+    "deploymentEnabled": false
+  }
 }
