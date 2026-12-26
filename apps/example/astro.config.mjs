@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config'
 import eclipse from 'astro-eclipse'
 
 export default defineConfig({
+  site: 'https://astro-eclipse-demo.vercel.app',
   integrations: [
     eclipse({
       themes: ['light', 'dark', 'sepia', 'forest'],

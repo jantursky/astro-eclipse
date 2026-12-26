@@ -1,7 +1,9 @@
 ---
 import '@fontsource-variable/inter'
 import { ClientRouter } from 'astro:transitions'
+import ThemeSwitcher from '../components/ThemeSwitcher.astro'
 import ThemeToggle from '../components/ThemeToggle.astro'
+import { indexedPages } from '../data/pages'
 import '../styles/global.css'
 
 interface Props {
@@ -17,6 +19,9 @@ const {
   forced,
 } = Astro.props
 const path = Astro.url.pathname.replace(/\/$/, '')
+const canonical = new URL(path || '/', Astro.site).href
+const image = new URL('/og.png', Astro.site).href
+const indexed = indexedPages.includes(path || '/')
 const nav = [
   { href: '/gallery', label: 'Gallery', section: '/gallery' },
   { href: '/component', label: 'Component', section: '/component' },
@@ -31,6 +36,18 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {indexed ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Astro Eclipse" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Astro Eclipse: animated theme transitions for Astro" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <ClientRouter />
@@ -51,11 +68,22 @@ const nav = [
           <a href="https://astro-eclipse-docs.vercel.app" rel="noopener">
             Docs
           </a>
-          <a href="https://github.com/jantursky/astro-eclipse" rel="noopener">
-            GitHub
-          </a>
         </nav>
-        <ThemeToggle />
+        <div class="icons">
+          <a href="https://github.com/jantursky/astro-eclipse" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4" />
+              <path d="M9 18c-4.51 2-5-2-7-2" />
+            </svg>
+          </a>
+          <a href="https://www.npmjs.com/package/astro-eclipse" rel="noopener" aria-label="npm" title="npm">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z" />
+              <path d="M3.5 7 12 11.5 20.5 7M12 11.5v10M7.75 4.75 16.25 9.25" />
+            </svg>
+          </a>
+        </div>
+        <ThemeSwitcher />
       </div>
     </header>
     <main id="main">
@@ -64,6 +92,7 @@ const nav = [
     <footer class="footer">
       <div class="wrap foot">
         <p class="muted">Astro Eclipse is MIT licensed. This site is its live demo.</p>
+        <ThemeToggle />
         <p class="links">
           <a href="https://astro-eclipse-docs.vercel.app" rel="noopener">
             Documentation
@@ -128,6 +157,30 @@ const nav = [
     text-underline-offset: 6px;
     text-decoration-color: var(--accent-edge);
   }
+  .icons {
+    display: flex;
+    gap: 4px;
+  }
+  .icons a {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: var(--text-muted);
+    border-radius: var(--radius);
+  }
+  .icons a:hover {
+    color: var(--text);
+  }
+  .icons svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   .footer {
     margin-top: var(--section-gap);
     border-top: 1px solid var(--border);
@@ -136,6 +189,7 @@ const nav = [
   .foot {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
   }
@@ -151,6 +205,12 @@ const nav = [
     }
     .brand {
       margin-right: auto;
+    }
+    /* Under the navigation, so the brand and the theme button keep the first row. */
+    .icons {
+      order: 4;
+      width: 100%;
+      margin-left: -8px;
     }
   }
 </style>

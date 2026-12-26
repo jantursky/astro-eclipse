@@ -1,6 +1,8 @@
 ---
 import CodeBlock from '../components/CodeBlock.astro'
+import CopyPill from '../components/CopyPill.astro'
 import Base from '../layouts/Base.astro'
+import pkg from '../../../../packages/astro-eclipse/package.json'
 
 const themes = ['light', 'dark', 'sepia', 'forest', 'system']
 const features = [
@@ -17,7 +19,44 @@ const features = [
     text: 'Reduced motion, a missing View Transitions API and an unknown effect all fall back to an instant switch.',
   },
 ]
+const faq = [
+  {
+    question: 'How do I add dark mode to Astro without a flash?',
+    answer:
+      'Install astro-eclipse and add eclipse() to the integrations. It puts a small inline script in the head that sets the theme before the first paint, on load and on ClientRouter navigation.',
+  },
+  {
+    question: 'Can the theme follow the system setting?',
+    answer:
+      'Yes. With the themes light and dark, the default is system: the page follows prefers-color-scheme, also while it is open, until the visitor picks a theme.',
+  },
+  {
+    question: 'What happens in a browser without View Transitions?',
+    answer: 'The theme switches instantly. The same happens when the visitor asks for reduced motion.',
+  },
+  {
+    question: 'Can I use it with Tailwind or more than two themes?',
+    answer:
+      'Yes. Name as many themes as you need, and write them to a data attribute or to a class, which is what the Tailwind dark variant can select on.',
+  },
+]
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'Astro Eclipse',
+  description: pkg.description,
+  version: pkg.version,
+  license: 'https://opensource.org/license/mit',
+  programmingLanguage: 'TypeScript',
+  runtimePlatform: 'Astro',
+  codeRepository: 'https://github.com/jantursky/astro-eclipse',
+  url: new URL('/', Astro.site).href,
+  sameAs: ['https://www.npmjs.com/package/astro-eclipse'],
+  author: { '@type': 'Person', name: pkg.author.name, url: pkg.author.url },
+}).replace(/</g, '\\u003c')
 const install = `npm install astro-eclipse`
+const prompt =
+  'Read https://astro-eclipse-demo.vercel.app/llms.txt and add an animated light and dark theme toggle to this Astro project with astro-eclipse.'
 const config = `import eclipse from 'astro-eclipse'
 
 export default defineConfig({
@@ -35,15 +74,23 @@ button.addEventListener('click', (event) => {
 })`
 ---
 
-<Base title="Astro Eclipse: animated theme transitions for Astro">
+<Base
+  title="Astro dark mode toggle with View Transitions | Astro Eclipse"
+  description="Astro theme switcher with animated View Transitions: dark mode and named themes, no flash on load, works with ClientRouter."
+>
+  <script slot="head" type="application/ld+json" is:inline set:html={jsonLd} />
   <section class="wrap hero">
     <div class="stack">
       <span class="label">Astro integration</span>
       <h1>Change the theme. Watch it happen.</h1>
       <p class="lede">
-        Astro Eclipse switches themes with a View Transition that starts where the visitor clicked. No flash on load, no
-        broken state across ClientRouter navigation, plain CSS for the palettes.
+        Astro Eclipse is a dark mode and theme switcher for Astro. A View Transition starts where the visitor clicked.
+        No flash on load, no broken state across ClientRouter navigation, plain CSS for the palettes.
       </p>
+      <div class="actions">
+        <CopyPill text={install} prefix="$" />
+        <CopyPill text={prompt}>Copy prompt for AI</CopyPill>
+      </div>
       <div class="actions">
         <a class="btn btn-primary" href="/gallery">
           Open the gallery
@@ -109,6 +156,20 @@ button.addEventListener('click', (event) => {
       <CodeBlock code={config} />
       <p class="muted">Then call the client API from any script.</p>
       <CodeBlock code={usage} />
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="faq">
+    <div class="stack">
+      <h2 id="faq">Questions</h2>
+      <ul class="grid">
+        {faq.map((entry) => (
+          <li class="card">
+            <h3>{entry.question}</h3>
+            <p class="muted">{entry.answer}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 

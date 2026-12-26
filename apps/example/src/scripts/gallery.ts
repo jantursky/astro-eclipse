@@ -162,6 +162,7 @@ function init(): void {
   function play(effect: string, event: MouseEvent): void {
     select.value = effect
     render()
+    remember()
     const origin = checked('origin')
     const options: SetThemeOptions = {
       transition: select.value,
@@ -172,8 +173,20 @@ function init(): void {
     setTheme(nextTheme(), options)
   }
 
+  // `?animation=ripple` opens the gallery with that effect picked, so one effect can be linked to.
+  const linked = new URLSearchParams(location.search).get('animation')
+  if (linked && [...select.options].some((option) => option.value === linked)) select.value = linked
+  const remember = (): void => {
+    const url = new URL(location.href)
+    if (url.searchParams.get('animation') === select.value) return
+    url.searchParams.set('animation', select.value)
+    // Keeps the state ClientRouter stored on this history entry.
+    history.replaceState(history.state, '', url)
+  }
+
   startPreviews(root)
   root.addEventListener('input', render)
+  select.addEventListener('change', remember)
   root.addEventListener('click', (event) => {
     const element = event.target instanceof Element ? event.target : null
     const toggle = element?.closest<HTMLElement>('[data-expand]')

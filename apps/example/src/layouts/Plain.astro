@@ -18,6 +18,7 @@ const { title, crossDocument = false } = Astro.props
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="robots" content="noindex" />
     {crossDocument && <style is:inline set:html="@view-transition { navigation: auto; }" />}
   </head>
   <body>
