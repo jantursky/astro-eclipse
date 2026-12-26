@@ -5,8 +5,6 @@
 # Astro Eclipse
 
 [![npm](https://img.shields.io/npm/v/astro-eclipse)](https://www.npmjs.com/package/astro-eclipse)
-[![CI](https://github.com/jantursky/astro-eclipse/actions/workflows/ci.yml/badge.svg)](https://github.com/jantursky/astro-eclipse/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/jantursky/astro-eclipse/graph/badge.svg)](https://codecov.io/gh/jantursky/astro-eclipse)
 [![types](https://img.shields.io/npm/types/astro-eclipse)](https://www.npmjs.com/package/astro-eclipse)
 [![license](https://img.shields.io/npm/l/astro-eclipse)](https://github.com/jantursky/astro-eclipse/blob/main/LICENSE)
 
@@ -204,7 +202,7 @@ The animation needs `document.startViewTransition`. Without it the theme still c
 | Chrome  | 111 (MDN)             | Chromium 156 (Playwright), 2026-11-03: all 7 effects seen mid-transition; end-to-end checks pass                    |
 | Edge    | 111 (MDN)             | unverified                                                                                                          |
 | Safari  | 18 (MDN)              | WebKit 27.2 (Playwright), 2026-11-03: end-to-end checks pass, animations start; how each effect looks is unverified |
-| Firefox | 144 (MDN)             | unverified (the Playwright Firefox build would not start on the test machine; CI runs it)                           |
+| Firefox | 144 (MDN)             | unverified (the Playwright Firefox build would not start on the test machine)                                    |
 
 Versions marked MDN come from [MDN browser compatibility data](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition#browser_compatibility), not from our tests. The navigation guard relies on the `data-astro-transition` attribute, which is an Astro implementation detail checked against Astro's source and tested on Astro 7 only.
 

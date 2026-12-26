@@ -9,7 +9,7 @@ Thanks for helping. Bug reports, docs fixes and pull requests are all welcome.
 
 ## Setup
 
-You need [Bun](https://bun.sh) 1.3+ and Node.js 24. Astro 7 needs Node 22.23.4 or newer, and CI runs on 24.
+You need [Bun](https://bun.sh) 1.3+ and Node.js 24. Astro 7 needs Node 22.23.4 or newer, and Node.js 24 is what the checks are run with.
 
 ```sh
 bun install
@@ -30,15 +30,16 @@ bun run --filter example dev                      # demo app, reading the librar
 
 ## Checks
 
+There is no CI: run the checks on your machine before you open a pull request.
+
 ```sh
-bun run check                                   # format, lint, typecheck, unit tests with coverage
-bun run build                                   # library, fails over the size budgets
-bun run lint:package && bun run test:pack       # after build: publint, types, install the tarball
-bun run --filter example test:e2e               # after building the demo, drives it with Playwright
-bun run --filter docs build                     # the docs site
+bun run check       # format, lint, typecheck, coverage, build, package checks, e2e and docs build
+bun run test:astro  # the library against the oldest and newest supported Astro
 ```
 
-CI runs all of them on every pull request, and the library's tests against the oldest and newest supported Astro versions.
+`check` skips a browser that does not start on your machine and says so at the end.
+
+Maintainers release with `bun run release` and deploy the demo and docs with `bun run deploy`.
 
 ## Conventions
 

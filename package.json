@@ -29,7 +29,10 @@
     "format:check": "prettier --check .",
     "sync:readme": "node scripts/readme.js",
     "gifs": "node scripts/gifs.js",
-    "check": "bun run format:check && bun run typecheck && bun run lint && bun run test:coverage"
+    "check": "bun run format:check && bun run typecheck && bun run lint && bun run test:coverage && bun run build && bun run lint:package && bun run test:pack && bun scripts/e2e.js && bun run --filter docs build",
+    "test:astro": "node scripts/astro-versions.js",
+    "release": "node scripts/release.js",
+    "deploy": "node scripts/deploy.js"
   },
   "devDependencies": {
     "@eslint/js": "^10",
