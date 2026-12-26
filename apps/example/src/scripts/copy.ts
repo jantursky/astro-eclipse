@@ -11,18 +11,20 @@ async function copyText(text: string): Promise<boolean> {
 const copyTimers = new WeakMap<HTMLElement, number>()
 
 async function copyCode(button: HTMLElement): Promise<void> {
-  const text = button.closest('figure')?.querySelector('pre')?.textContent
+  const text = button.dataset.copyText ?? button.closest('figure')?.querySelector('pre')?.textContent
   if (!text || !(await copyText(text))) return
   const status = button.querySelector('[data-copy-status]')
   button.setAttribute('data-copied', '')
-  button.setAttribute('aria-label', 'Copied')
+  // A button named by its visible text has no label to swap: the status message says it was copied.
+  const labelled = button.hasAttribute('aria-label')
+  if (labelled) button.setAttribute('aria-label', 'Copied')
   if (status) status.textContent = 'Copied to clipboard'
   window.clearTimeout(copyTimers.get(button))
   copyTimers.set(
     button,
     window.setTimeout(() => {
       button.removeAttribute('data-copied')
-      button.setAttribute('aria-label', 'Copy code')
+      if (labelled) button.setAttribute('aria-label', 'Copy code')
       if (status) status.textContent = ''
     }, 1800),
   )

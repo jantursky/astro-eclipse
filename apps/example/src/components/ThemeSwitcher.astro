@@ -1,0 +1,67 @@
+---
+// System, light or dark. The clicks and the pressed state are handled by scripts/theme-controls.ts.
+const options = [
+  { theme: 'system', label: 'System theme', path: 'M4 4h16v12H4zM8 20h8M12 16v4' },
+  {
+    theme: 'light',
+    label: 'Light theme',
+    path: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  },
+  { theme: 'dark', label: 'Dark theme', path: 'M12 3a6.4 6.4 0 0 0 9 9 9 9 0 1 1-9-9z' },
+]
+---
+
+<div class="switcher" role="group" aria-label="Color theme">
+  {options.map((option) => (
+    <button
+      type="button"
+      data-set-theme={option.theme}
+      aria-pressed="false"
+      aria-label={option.label}
+      title={option.label}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d={option.path} />
+      </svg>
+    </button>
+  ))}
+</div>
+
+<style>
+  .switcher {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  button {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  button:hover {
+    color: var(--text);
+  }
+  button[aria-pressed='true'] {
+    color: var(--text);
+    background: var(--surface-raised);
+    border-color: var(--accent-edge);
+  }
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

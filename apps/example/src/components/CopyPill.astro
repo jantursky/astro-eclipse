@@ -1,0 +1,94 @@
+---
+interface Props {
+  /** What lands on the clipboard. */
+  text: string
+  /** A leading sign that is shown but not copied, such as a shell prompt. */
+  prefix?: string
+}
+const { text, prefix } = Astro.props
+---
+
+<button type="button" class="pill" data-copy data-copy-text={text} title="Copy">
+  {prefix && (
+    <span class="pill-prefix" aria-hidden="true">
+      {prefix}
+    </span>
+  )}
+  <span class="pill-text">
+    <slot>{text}</slot>
+  </span>
+  <span class="pill-action" aria-hidden="true">
+    <svg class="icon-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+      <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+    </svg>
+    <svg class="icon-check" viewBox="0 0 24 24">
+      <path d="M4 12.5l5 5L20 6.5"></path>
+    </svg>
+  </span>
+  <span class="sr-only" role="status" data-copy-status></span>
+</button>
+
+<style>
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 8px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    text-align: left;
+    color: var(--text);
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .pill:hover {
+    border-color: var(--accent-edge);
+  }
+  .pill-prefix {
+    color: var(--text-muted);
+  }
+  .pill-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .pill-action {
+    display: inline-grid;
+    color: var(--text-muted);
+  }
+  svg {
+    grid-area: 1 / 1;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition:
+      opacity 150ms ease,
+      transform 150ms ease;
+  }
+  .icon-check {
+    opacity: 0;
+    transform: scale(0.6);
+    color: var(--code-accent);
+  }
+  .pill[data-copied] .icon-copy {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  .pill[data-copied] .icon-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+  @media (forced-colors: active) {
+    .pill {
+      border-color: CanvasText;
+    }
+  }
+</style>
