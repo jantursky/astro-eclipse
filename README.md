@@ -34,7 +34,7 @@ Recorded from the demo in Chromium. See [browser support](#browser-support) for 
 npm install astro-eclipse
 ```
 
-Peer dependency: `astro` `^5.0.0 || ^6.0.0 || ^7.0.0`. No runtime dependencies. ESM only.
+Peer dependency: `astro` `^5.0.0 || ^6.0.0 || ^7.0.0`. One runtime dependency, [`penumbra-core`](https://www.npmjs.com/package/penumbra-core), the transition engine. ESM only.
 
 ## Use
 
