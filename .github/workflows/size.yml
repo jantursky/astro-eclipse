@@ -29,14 +29,14 @@ jobs:
       - name: Measure the pull request
         run: |
           bun install --frozen-lockfile
-          bun run --filter astro-eclipse build || true
+          bun run build:lib || true
           cd packages/astro-eclipse
           bunx size-limit --json > "$RUNNER_TEMP/head.json" || true
       - name: Measure main
         run: |
           git checkout --force "origin/$GITHUB_BASE_REF"
           bun install --frozen-lockfile
-          bun run --filter astro-eclipse build || true
+          bun run build:lib || true
           cd packages/astro-eclipse
           bunx size-limit --json > "$RUNNER_TEMP/base.json" || true
           [ -s "$RUNNER_TEMP/base.json" ] || echo '[]' > "$RUNNER_TEMP/base.json"
